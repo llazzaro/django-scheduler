@@ -364,7 +364,7 @@ def get_next_url(request, default):
 def api_occurrences(request):
     start = request.GET.get("start")
     end = request.GET.get("end")
-    timezone = request.GET.get("timezone")
+    timezone = request.GET.get("timezone") or request.GET.get("timeZone")
 
     calendar_slugs_raw = request.GET.get("calendar_slug")
     calendar_slugs = calendar_slugs_raw.split(",") if calendar_slugs_raw else []
