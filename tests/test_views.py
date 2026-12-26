@@ -69,6 +69,20 @@ class TestViews(DailyEventTestCase):
                 self.assertEqual(occurrences[0]["start"], "2008-01-05T02:00:00-06:00")
                 self.assertEqual(occurrences[0]["end"], "2008-01-05T03:00:00-06:00")
 
+    def test_occurrences_api_fullcalendar_timezone(self):
+        params = {
+            "start": "2008-01-05",
+            "end": "2008-01-06",
+            "calendar_slug": self.calendar.slug,
+            "timeZone": "Asia/Seoul",
+        }
+        response = self.client.get(reverse("api_occurrences"), params)
+        self.assertEqual(response.json()[0]["start"], "2008-01-05T17:00:00+09:00")
+
+        params["timezone"] = "America/Chicago"
+        response = self.client.get(reverse("api_occurrences"), params)
+        self.assertEqual(response.json()[0]["start"], "2008-01-05T02:00:00-06:00")
+
     def _create_other_event(self):
         calendar = Calendar.objects.create(name="Other", slug="other")
         return Event.objects.create(
